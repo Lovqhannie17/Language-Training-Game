@@ -1,0 +1,63 @@
+import random
+from googletrans import Translator
+
+words_by_level = {
+    "easy": ["кот", "собака", "яблоко", "молоко", "солнце"],
+    "medium": ["банан", "школа", "друг", "окно", "жёлтый"],
+    "hard": ["технология", "университет", "информация", "произношение", "воображение"]
+}
+
+translator = Translator()
+
+score = 0
+errors = 0
+streak = 0
+MAX_ERRORS = 3
+
+print("LANGUAGE TRAINING GAME")
+print("Translate the Russian word into English")
+print("You lose after 3 mistakes")
+
+level = input("Choose level (easy / medium / hard): ").lower()
+
+if level not in words_by_level:
+    print("Invalid level, defaulting to easy")
+    level = "easy"
+
+print("\nGame started\n")
+
+while errors < MAX_ERRORS:
+
+    russian_word = random.choice(words_by_level[level])
+    english_word = translator.translate(russian_word, src='ru', dest='en').text.lower()
+
+    print("Word:", russian_word)
+    user_answer = input("Your answer: ").lower()
+
+    print("Correct answer:", english_word)
+
+    if user_answer == english_word:
+        score += 1
+        streak += 1
+        print("Correct")
+
+        if streak % 3 == 0:
+            score += 2
+            print("Bonus: +2 points for streak")
+
+    else:
+        errors += 1
+        streak = 0
+        print(f"Wrong ({errors}/{MAX_ERRORS})")
+
+    print("--------------------")
+
+print("Game over")
+print("Score:", score)
+
+if score >= 10:
+    print("Result: Advanced level")
+elif score >= 5:
+    print("Result: Intermediate level")
+else:
+    print("Result: Beginner level")
